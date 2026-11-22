@@ -1,0 +1,15 @@
+# What clients connect to. No filters yet: traffic passes straight through to Redpanda.
+# Add filters with spec.filterRefs (KafkaProtocolFilter resources).
+apiVersion: kroxylicious.io/v1alpha1
+kind: VirtualKafkaCluster
+metadata:
+  name: redpanda
+  namespace: kroxylicious
+spec:
+  proxyRef:
+    name: proxy
+  targetKafkaServiceRef:
+    name: redpanda
+  ingresses:
+    - ingressRef:
+        name: cluster-ip
