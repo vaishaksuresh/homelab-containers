@@ -1,0 +1,17 @@
+# Proxy pods (2 for availability). The proxy is a JVM; no limits are set by default upstream.
+apiVersion: kroxylicious.io/v1alpha1
+kind: KafkaProxy
+metadata:
+  name: proxy
+  namespace: kroxylicious
+spec:
+  replicas: 2
+  infrastructure:
+    proxyContainer:
+      resources:
+        requests:
+          cpu: 250m
+          memory: 512Mi
+        limits:
+          cpu: "1"
+          memory: 1Gi

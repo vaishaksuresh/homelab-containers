@@ -1,0 +1,13 @@
+# The real cluster behind the proxy: the 3-broker Redpanda in namespace redpanda (plaintext).
+# Redpanda broker (node) ids are 0, 1, 2.
+apiVersion: kroxylicious.io/v1alpha1
+kind: KafkaService
+metadata:
+  name: redpanda
+  namespace: kroxylicious
+spec:
+  bootstrapServers: redpanda-0.redpanda.redpanda.svc.cluster.local:9093,redpanda-1.redpanda.redpanda.svc.cluster.local:9093,redpanda-2.redpanda.redpanda.svc.cluster.local:9093
+  nodeIdRanges:
+    - name: brokers
+      start: 0
+      end: 2

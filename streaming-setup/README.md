@@ -12,6 +12,8 @@ and winners out). It runs on the k3s cluster in [`../k3s-setup`](../k3s-setup). 
 | Redpanda (3 brokers, **Community Edition**) | `redpanda` | `redpanda/redpanda` 26.2.5 (Redpanda v26.2.6) | Plaintext, no SASL, no external listener |
 | Redpanda Console | `redpanda` | bundled with the Redpanda chart (Console v3.9.0) | No login or RBAC (those are enterprise features) |
 | Flink Kubernetes Operator | `flink` | `flink-kubernetes-operator` 1.16.1 | Watches only the `flink` namespace |
+| Kroxylicious operator | `kroxylicious-operator` | release manifest 0.26.0 (Apache-2.0) | Kafka proxy operator; no license key |
+| Kroxylicious proxy (2 pods) | `kroxylicious` | `kroxylicious/` manifests | Plain TCP passthrough to Redpanda, no filters yet |
 
 Redpanda resources, per broker: 1 core (`overprovisioned`), 2Gi memory, and a 10Gi PVC on
 `local-path`. The storage class is set explicitly because the cluster has **two** default
@@ -80,6 +82,8 @@ helm install redpanda redpanda/redpanda --version 26.2.5 \
 kubectl apply -f manifests/redpanda-console-nodeport.yaml
 helm install flink-kubernetes-operator flink-operator-repo/flink-kubernetes-operator --version 1.16.1 \
   -n flink --create-namespace -f flink-operator-values.yaml --wait
+./kroxylicious/install-operator.sh          # pinned release, checksum-verified
+kubectl apply -f kroxylicious/              # proxy, ingress, KafkaService, VirtualKafkaCluster
 ```
 
 To change Redpanda settings, edit `redpanda-values.yaml` and run
@@ -117,6 +121,46 @@ kubectl -n redpanda exec -it redpanda-0 -c redpanda -- rpk topic list
     not `curl -I`.
   - If `redpanda.heb.bet` doesn't resolve on a Mac while `dig` works, see the macOS DoH
     note in [`../docs/TROUBLESHOOTING.md`](../docs/TROUBLESHOOTING.md#macos-hebbet-fails-but-dig-works).
+
+## Kroxylicious (Kafka proxy)
+
+[Kroxylicious](https://kroxylicious.io) is an Apache-2.0 Kafka protocol proxy, installed through
+its Kubernetes operator. It's an alternative to Conduktor Gateway, which needs a license key.
+Right now it's a plain passthrough to Redpanda, and filters can be added later.
+
+| Resource (`kroxylicious` namespace) | Purpose |
+|---|---|
+| `KafkaProxy/proxy` | 2 proxy pods, 250m / 512Mi requested, 1 CPU / 1Gi limit |
+| `KafkaProxyIngress/cluster-ip` | in-cluster plain TCP, ClusterIP Service `redpanda-cluster-ip-bootstrap` |
+| `KafkaService/redpanda` | the real cluster: the 3 Redpanda brokers (node ids 0-2) |
+| `VirtualKafkaCluster/redpanda` | what clients connect to; no `filterRefs` yet |
+
+- **Client bootstrap through the proxy** (in-cluster, plaintext):
+  `redpanda-cluster-ip-bootstrap.kroxylicious.svc.cluster.local:9292`
+  - **Broker addresses:** the proxy rewrites them in metadata to the same Service on ports
+    9293-9295 (brokers 0-2), so clients never talk to Redpanda directly.
+  - **One address is enough:** the Service load-balances over both proxy pods.
+- **Tested 2026-11-21:**
+  - **Through the proxy:** metadata showed 3 brokers, an `acks=all` produce landed in Redpanda,
+    and consumer groups worked.
+  - **One proxy pod deleted:** produce and consume kept working, and the Deployment replaced
+    the pod.
+- **Adding a filter:** create a `KafkaProtocolFilter` and list it in the VirtualKafkaCluster's
+  `spec.filterRefs`. Built-in filters include:
+  - **Record validation:** JSON and schema checks.
+  - **Produce-request transformation.**
+  - **Multi-tenancy and entity isolation.**
+  - **Record encryption:** needs a KMS such as Vault or AWS KMS.
+
+  See the release examples (`kroxylicious-operator-0.26.0-examples.zip`) and the
+  [operator docs](https://kroxylicious.io/documentation/0.26.0/html/kroxylicious-operator).
+- **Operator permissions:** the operator has cluster-wide read access to Secrets and
+  ConfigMaps, so it can resolve TLS and KMS references. Its pod requests 1 CPU / 512Mi.
+- **Upgrading:** bump `VERSION` and `SHA256` in `kroxylicious/install-operator.sh`. The
+  checksum is from the release manifest; the `.asc` signature isn't checked because `gpg`
+  isn't installed.
+- **Not yet:** no external (outside-cluster) ingress. Kroxylicious's `loadBalancer` ingress
+  requires TLS, so exposing it off-cluster would need a certificate first.
 
 ## NPM proxy host script
 

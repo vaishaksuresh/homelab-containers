@@ -1,0 +1,11 @@
+# In-cluster plain TCP ingress (no TLS). Creates ClusterIP Services for bootstrap and each broker.
+apiVersion: kroxylicious.io/v1alpha1
+kind: KafkaProxyIngress
+metadata:
+  name: cluster-ip
+  namespace: kroxylicious
+spec:
+  proxyRef:
+    name: proxy
+  clusterIP:
+    protocol: TCP
