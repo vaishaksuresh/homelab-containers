@@ -26,6 +26,7 @@ ip route add 10.0.20.30/32 dev "$SHIM_NAME" 2>/dev/null   # AdGuard
 ip route add 10.0.20.31/32 dev "$SHIM_NAME" 2>/dev/null   # Pi-hole
 ip route add 10.0.20.60/32 dev "$SHIM_NAME" 2>/dev/null   # Homarr
 ip route add 10.0.20.61/32 dev "$SHIM_NAME" 2>/dev/null   # Uptime Kuma
+ip route add 10.0.20.80/32 dev "$SHIM_NAME" 2>/dev/null   # FreshRSS
 ip route add 10.0.20.123/32 dev "$SHIM_NAME" 2>/dev/null  # Home Assistant
 ip route add 10.0.20.124/32 dev "$SHIM_NAME" 2>/dev/null  # Homebridge
 ip route add 10.0.20.150/32 dev "$SHIM_NAME" 2>/dev/null  # RustDesk HBBS

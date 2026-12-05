@@ -56,6 +56,7 @@ backup_bind_mount "rustdesk-hbbs" "rustdesk/hbbs"
 backup_bind_mount "rustdesk-hbbr" "rustdesk/hbbr"
 backup_bind_mount "homarr" "homarr"
 backup_bind_mount "uptime-kuma" "uptime-kuma"
+backup_bind_mount "freshrss" "freshrss"
 
 # Backup Docker volumes (if they exist)
 backup_docker_volume "nginx-data" "nginx-volume"

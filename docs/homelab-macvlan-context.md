@@ -32,6 +32,7 @@
 | Homarr | 10.0.20.60 | Dashboard |
 | Uptime Kuma | 10.0.20.61 | Monitoring |
 | Immich Server | 10.0.20.70 | Photo management |
+| FreshRSS | 10.0.20.80 | RSS reader |
 | Home Assistant | 10.0.20.123 | Home automation |
 | Homebridge | 10.0.20.124 | HomeKit bridge |
 | RustDesk HBBS | 10.0.20.150 | Remote desktop signal |
@@ -126,7 +127,7 @@ services:
 ### Route Ranges Explanation
 - `10.0.20.16/28` = .16-.31 (DNS servers: AdGuard, Pi-hole)
 - `10.0.20.48/28` = .48-.63 (Syncthing, Homarr, Uptime Kuma)
-- `10.0.20.64/26` = .64-.127 (Immich, Home Assistant, Homebridge)
+- `10.0.20.64/26` = .64-.127 (Immich, FreshRSS, Home Assistant, Homebridge)
 - `10.0.20.144/28` = .144-.159 (RustDesk)
 - `10.0.20.192/28` = .192-.207 (nginx, future services)
 - `10.0.20.240/28` = .240-.255 (Watchtower, future services)

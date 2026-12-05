@@ -73,6 +73,7 @@ restore_bind_mount "rustdesk-hbbs" "rustdesk/hbbs"
 restore_bind_mount "rustdesk-hbbr" "rustdesk/hbbr"
 restore_bind_mount "homarr" "homarr"
 restore_bind_mount "uptime-kuma" "uptime-kuma"
+restore_bind_mount "freshrss" "freshrss"
 
 # Restore Docker volumes (if they exist)
 restore_docker_volume "nginx-data" "nginx-volume"

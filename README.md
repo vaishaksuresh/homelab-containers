@@ -18,6 +18,7 @@ Docker Compose setup for homelab services using macvlan networking on QNAP NAS.
 | Syncthing | 10.0.20.50 | 8384, 22000 | File synchronization |
 | Homarr | 10.0.20.60 | 7575 | Homelab dashboard |
 | Uptime Kuma | 10.0.20.61 | 3001 | Uptime monitoring & status page |
+| FreshRSS | 10.0.20.80 | 80 | RSS feed reader (rss.heb.bet) |
 | Home Assistant | 10.0.20.123 | 8123 | Home automation platform |
 | Homebridge | 10.0.20.124 | 8581 | HomeKit bridge |
 | Rustdesk HBBS | 10.0.20.150 | 21115-21119 | Remote desktop signal server |
@@ -53,6 +54,7 @@ mkdir -p watchtower
 mkdir -p rustdesk/{hbbs,hbbr}
 mkdir -p homarr/{configs,icons,data}
 mkdir -p uptime-kuma
+mkdir -p freshrss/{data,extensions}
 
 # Start containers
 docker compose up -d
@@ -83,6 +85,27 @@ Point your DHCP server at the internal resolvers only:
 
 In AdGuard, configure DNS rewrites for internal domains:
 - `*.heb.bet` → `10.0.20.200` (nginx proxy manager)
+
+### FreshRSS
+
+FreshRSS (RSS reader) runs at `10.0.20.80` and is published as https://rss.heb.bet through
+nginx Proxy Manager (`npm-config/hosts/proxy/rss.heb.bet.json`). Feeds refresh at minutes 3
+and 33 of every hour (`CRON_MIN`). Data, users and the SQLite database live in `./freshrss/data`.
+
+On first start, open https://rss.heb.bet and finish the install wizard:
+- **Database:** SQLite
+- **Base URL:** `https://rss.heb.bet`
+- **Admin user:** pick a username and password
+
+FreshRSS runs as `www-data` (uid 33), not root. QNAP's extended ACLs on the share block
+non-root container users even when the mode bits are 777, so strip them once after creating
+the folder (otherwise FreshRSS can't write `./freshrss/data`):
+
+```bash
+setfacl -bR /share/CACHEDEV1_DATA/Container/freshrss
+```
+
+The `chmod ... Bad address` lines in the FreshRSS startup log are harmless on QNAP.
 
 ### Secrets
 
