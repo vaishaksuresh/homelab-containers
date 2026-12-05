@@ -70,6 +70,7 @@ This migration gives each container its own IP address.
    Syncthing:       10.0.20.50
    Homarr:          10.0.20.60
    Uptime Kuma:     10.0.20.61
+   FreshRSS:        10.0.20.80
    Home Assistant:  10.0.20.123
    Homebridge:      10.0.20.124
    Rustdesk HBBS:   10.0.20.150

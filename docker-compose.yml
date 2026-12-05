@@ -254,6 +254,35 @@ services:
       - wud.watch=true
 
   # ==========================================
+  # READING
+  # ==========================================
+
+  # FreshRSS - Self-hosted RSS feed aggregator
+  freshrss:
+    image: freshrss/freshrss:latest
+    container_name: freshrss
+    restart: unless-stopped
+    dns: *default-dns
+    depends_on:
+      - macvlan-shim
+    networks:
+      macvlan_services:
+        ipv4_address: 10.0.20.80
+    volumes:
+      - ./freshrss/data:/var/www/FreshRSS/data
+      - ./freshrss/extensions:/var/www/FreshRSS/extensions
+    environment:
+      - TZ=America/Los_Angeles
+      # Refresh feeds at minutes 3 and 33 of every hour
+      - CRON_MIN=3,33
+      # Trust X-Forwarded-* headers from nginx Proxy Manager
+      - TRUSTED_PROXY=10.0.20.200/32
+    labels:
+      # WUD: Auto-update
+      - wud.watch=true
+      - wud.tag.include=^\d+\.\d+\.\d+$
+
+  # ==========================================
   # PHOTO MANAGEMENT
   # ==========================================
 

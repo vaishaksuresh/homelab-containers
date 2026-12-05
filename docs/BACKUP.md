@@ -71,6 +71,7 @@ backups/20260111_140530/
 ├── rustdesk-hbbr.tar.gz         # Rustdesk relay server data
 ├── homarr.tar.gz                # Homarr dashboard config
 ├── uptime-kuma.tar.gz           # Uptime Kuma monitoring data
+├── freshrss.tar.gz              # FreshRSS feeds, users and SQLite DB
 ├── nginx-data-volume.tar.gz     # nginx Proxy Manager data
 ├── nginx-letsencrypt-volume.tar.gz  # SSL certificates
 ├── homeassistant-volume.tar.gz  # HA database (if using volume)
@@ -211,6 +212,7 @@ If you lose the NAS or need to rebuild from scratch:
    mkdir -p rustdesk/{hbbs,hbbr}
    mkdir -p homarr/{configs,icons,data}
    mkdir -p uptime-kuma
+   mkdir -p freshrss/{data,extensions}
    ```
 
 4. **Restore from backup**

@@ -25,6 +25,7 @@ mkdir -p watchtower
 mkdir -p rustdesk/{hbbs,hbbr}
 mkdir -p homarr/{configs,icons,data}
 mkdir -p uptime-kuma
+mkdir -p freshrss/{data,extensions}
 mkdir -p backups
 
 echo "✓ Directories created"
