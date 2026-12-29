@@ -57,7 +57,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./wud:/store
-      - ./wud/docker-compose.yml:/wud/docker-compose.yml
+      - ./docker-compose.yml:/wud/docker-compose.yml  # The real file: WUD only updates services listed here
     environment:
       # Scan schedule (every 6 hours)
       - WUD_WATCHER_LOCAL_CRON=0 */6 * * *
