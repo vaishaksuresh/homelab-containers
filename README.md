@@ -107,6 +107,13 @@ setfacl -bR /share/CACHEDEV1_DATA/Container/freshrss
 
 The `chmod ... Bad address` lines in the FreshRSS startup log are harmless on QNAP.
 
+The feed list is in [freshrss-config](freshrss-config/README.md).
+
+### Homarr
+
+The home board is exported to [homarr-config](homarr-config/README.md), which also explains
+how to restore it.
+
 ### Secrets
 
 No secrets are committed to this repo; they're supplied at rebuild time.
