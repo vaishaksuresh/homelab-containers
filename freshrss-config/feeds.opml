@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml xmlns:frss="https://freshrss.org/opml" version="2.0">
+  <head>
+    <title>FreshRSS</title>
+    <dateCreated>Mon, 28 Dec 2026 20:23:15 -0800</dateCreated>
+  </head>
+  <body>
+    <outline text="Apple">
+      <outline text="Daring Fireball" type="rss" xmlUrl="https://daringfireball.net/feeds/main" htmlUrl="https://daringfireball.net/" description="By John Gruber"/>
+      <outline text="MacRumors" type="rss" xmlUrl="https://feeds.macrumors.com/MacRumors-All" htmlUrl="https://www.macrumors.com/" description="Apple, iPhone, iPad, Mac News and Rumors"/>
+      <outline text="Six Colors" type="rss" xmlUrl="https://sixcolors.com/feed/" htmlUrl="https://sixcolors.com/" description="Apple, technology, and other stuff"/>
+    </outline>
+    <outline text="AI">
+      <outline text="Google DeepMind" type="rss" xmlUrl="https://deepmind.google/blog/rss.xml" htmlUrl="https://deepmind.google/blog/" description="Read the latest articles and stories from DeepMind and find out more about our latest breakthroughs in cutting-edge AI research."/>
+      <outline text="Import AI" type="rss" xmlUrl="https://importai.substack.com/feed" htmlUrl="https://importai.substack.com/" description="Import AI is a weekly newsletter about artificial intelligence based on detailed analysis of cutting-edge research."/>
+      <outline text="MIT Technology Review AI" type="rss" xmlUrl="https://www.technologyreview.com/topic/artificial-intelligence/feed" htmlUrl="https://www.technologyreview.com/"/>
+      <outline text="One Useful Thing" type="rss" xmlUrl="https://www.oneusefulthing.org/feed" htmlUrl="https://www.oneusefulthing.org/" description="Trying to understand the implications of AI for work, education, and life. By Prof. Ethan Mollick"/>
+      <outline text="Simon Willison" type="rss" xmlUrl="https://simonwillison.net/atom/everything/" htmlUrl="http://simonwillison.net/"/>
+    </outline>
+    <outline text="US Politics">
+      <outline text="NPR Politics" type="rss" xmlUrl="https://feeds.npr.org/1014/rss.xml" htmlUrl="https://www.npr.org/templates/story/story.php?storyId=1014" description="Follow NPR Politics for nonpartisan coverage of government, elections, policy debates and voting rights. Plus weekday audio from The NPR Politics Podcast."/>
+      <outline text="Politico" type="rss" xmlUrl="https://rss.politico.com/politics-news.xml" htmlUrl="https://rss.politico.com/politics-news.xml" description="News, Analysis and Opinion from POLITICO"/>
+      <outline text="The Hill" type="rss" xmlUrl="https://thehill.com/homenews/feed/" htmlUrl="https://thehill.com/" description="Unbiased Politics News"/>
+      <outline text="WSJ Politics" type="rss" xmlUrl="https://feeds.content.dowjones.io/public/rss/socialpoliticsfeed" htmlUrl="https://www.wsj.com/politics" description="The latest breaking news and analysis on U.S. politics including coverage of the White House, elections, national security, the Supreme Court and more."/>
+    </outline>
+    <outline text="World News">
+      <outline text="Al Jazeera" type="rss" xmlUrl="https://www.aljazeera.com/xml/rss/all.xml" htmlUrl="https://www.aljazeera.com/" description="Breaking News, World News and Video from Al Jazeera"/>
+      <outline text="BBC World" type="rss" xmlUrl="https://feeds.bbci.co.uk/news/world/rss.xml" htmlUrl="https://www.bbc.co.uk/news/world" description="BBC News - World"/>
+      <outline text="The Guardian World" type="rss" xmlUrl="https://www.theguardian.com/world/rss" htmlUrl="https://www.theguardian.com/world" description="Latest World news news, comment and analysis from the Guardian, the world's leading liberal voice"/>
+    </outline>
+    <outline text="Indian Politics">
+      <outline text="Indian Express Politics" type="rss" xmlUrl="https://indianexpress.com/section/political-pulse/feed/" htmlUrl="https://indianexpress.com/" description="Latest News Today, Breaking News, India News, Top Headlines"/>
+      <outline text="Scroll.in" type="rss" xmlUrl="https://feeds.feedburner.com/ScrollinArticles.rss" htmlUrl="https://scroll.in/" description="A digital daily of things that matter."/>
+      <outline text="The Hindu National" type="rss" xmlUrl="https://www.thehindu.com/news/national/feeder/default.rss" htmlUrl="https://www.thehindu.com/news/national/" description="National news and headlines from within or around India with live updates on major breaking events from The Hindu."/>
+      <outline text="ThePrint Politics" type="rss" xmlUrl="https://theprint.in/category/politics/feed/" htmlUrl="https://theprint.in/category/politics/" description="India’s digital platform for latest news and ground reports, insightful analyses, opinion on politics, policy, governance, economy, education, defence and culture"/>
+    </outline>
+    <outline text="American Movies">
+      <outline text="/Film" type="rss" xmlUrl="https://www.slashfilm.com/feed/" htmlUrl="https://www.slashfilm.com/" description="The latest movie and television news, reviews, film trailers, exclusive interviews, and opinions - since 2005."/>
+      <outline text="IndieWire" type="rss" xmlUrl="https://www.indiewire.com/feed/" htmlUrl="https://www.indiewire.com/" description="The Voice of Creative Independence"/>
+      <outline text="RogerEbert.com" type="rss" xmlUrl="https://www.rogerebert.com/feed" htmlUrl="https://www.rogerebert.com/" description="Movie reviews and ratings by Film Critic Roger Ebert"/>
+      <outline text="Variety Film" type="rss" xmlUrl="https://variety.com/v/film/feed/" htmlUrl="https://variety.com/" description="Entertainment news, film reviews, awards, film festivals, box office, entertainment industry conferences"/>
+    </outline>
+    <outline text="Indian Movies">
+      <outline text="Bollywood Hungama" type="rss" xmlUrl="https://www.bollywoodhungama.com/rss/news.xml" htmlUrl="https://www.bollywoodhungama.com/rss/news.xml" description="Get the latest Bollywood news in Hindi, Indian movie news, Bollywood gossip on daily basis. Get your daily dose of Hot Bollywood Cinema News only @BollywoodHungama."/>
+      <outline text="Bollywood Hungama Reviews" type="rss" xmlUrl="https://www.bollywoodhungama.com/rss/movie-review.xml" htmlUrl="https://www.bollywoodhungama.com/rss/movie-review.xml" description="the latest Bollywood movie reviews by Bollywood Hungama. Check out the list of Hindi movie reviews and rating published on Bollywood Hungama portal"/>
+      <outline text="The Hindu Movies" type="rss" xmlUrl="https://www.thehindu.com/entertainment/movies/feeder/default.rss" htmlUrl="https://www.thehindu.com/entertainment/movies/" description="Stay updated with the latest movie news, reviews, and updates from The Hindu. Explore articles, features, and interviews on Bollywood, Hollywood, and regional cinema. Get insights into the latest releases, industry trends, and celebrity updates."/>
+    </outline>
+    <outline text="Tech">
+      <outline text="404 Media" type="rss" xmlUrl="https://www.404media.co/rss/" htmlUrl="https://www.404media.co/" description="404 Media is an independent media company founded by technology journalists Jason Koebler, Emanuel Maiberg, Samantha Cole, and Joseph Cox."/>
+      <outline text="Ars Technica" type="rss" xmlUrl="https://feeds.arstechnica.com/arstechnica/index" htmlUrl="https://arstechnica.com/" description="Serving the Technologist since 1998. News, reviews, and analysis."/>
+      <outline text="Hacker News (100+ points)" type="rss" xmlUrl="https://hnrss.org/frontpage?points=100" htmlUrl="https://news.ycombinator.com/" description="Hacker News RSS"/>
+      <outline text="Paul Graham: Essays" type="rss" xmlUrl="http://www.aaronsw.com/2002/feeds/pgessays.rss" htmlUrl="http://www.paulgraham.com/" description="Scraped feed provided by aaronsw.com" frss:cssFullContent="td[width=&quot;435&quot;]"/>
+      <outline text="Stratechery" type="rss" xmlUrl="https://stratechery.com/feed/" htmlUrl="https://stratechery.com/" description="On the business, strategy, and impact of technology."/>
+      <outline text="TechCrunch" type="rss" xmlUrl="https://techcrunch.com/feed/" htmlUrl="https://techcrunch.com/" description="Startup and Technology News"/>
+      <outline text="The Verge" type="rss" xmlUrl="https://www.theverge.com/rss/index.xml" htmlUrl="https://www.theverge.com/" description="The Verge is about technology and how it makes us feel. Founded in 2011, we offer our audience everything from breaking news to reviews to award-winning features and investigations, on our site, in video, and in podcasts." frss:ttl="86400" frss:cssFullContent=".duet--article--article-body-component"/>
+    </outline>
+    <outline text="Uncategorized"/>
+  </body>
+</opml>
