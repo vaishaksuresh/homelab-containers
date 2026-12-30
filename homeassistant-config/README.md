@@ -28,7 +28,8 @@ on the QNAP. The backups hold passwords and tokens and are not encrypted, so kee
 
 The `ha-backup-copy` container runs [copy-backups.sh](copy-backups.sh), which checks every hour
 and copies new backups to the `habackups` share on the UniFi NAS. It compares each copy with the
-original. It never deletes copies, so clear out old ones by hand (about 131 MB a day).
+original. Copies of automatic backups are deleted after 30 days (`KEEP_DAYS` in the script), but
+only while new backups are still arriving. Copies of backups you made by hand are kept.
 
 ## Set up the copy
 
