@@ -1,5 +1,8 @@
 # Backup & Restore
 
+Home Assistant also makes its own daily backups, copied to the UniFi NAS. See
+[homeassistant-config/README.md](../homeassistant-config/README.md#home-assistant-backups).
+
 ## Automated Backups
 
 ### Setup Cron Job

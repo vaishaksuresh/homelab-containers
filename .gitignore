@@ -55,3 +55,6 @@ id_ed25519*
 # NPM bootstrap secrets (keep outside the repo; never commit)
 *secrets*.json
 !*secrets.example.json
+
+# Home Assistant dashboard: maps cameras and devices (this repo is public)
+homeassistant-config/*.yaml

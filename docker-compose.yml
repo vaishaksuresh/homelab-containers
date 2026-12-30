@@ -208,6 +208,28 @@ services:
       - wud.watch=true
       - wud.tag.include=^\d{4}\.\d{1,2}\.\d+$
 
+  # Copies Home Assistant's backups to the UniFi NAS (see homeassistant-config/README.md)
+  ha-backup-copy:
+    image: alpine:latest
+    container_name: ha-backup-copy
+    restart: unless-stopped
+    network_mode: none
+    command: ["sh", "/copy-backups.sh"]
+    volumes:
+      - ./homeassistant-config/copy-backups.sh:/copy-backups.sh:ro
+      - ./home-assistant/config/backups:/source:ro
+      - ha-backups-unifi:/dest
+      - /etc/localtime:/etc/localtime:ro
+    healthcheck:
+      # Unhealthy after 3 hours without a successful check
+      test: ["CMD-SHELL", "find /tmp/last-success -mmin -180 | grep -q ."]
+      interval: 5m
+      timeout: 10s
+      retries: 1
+      start_period: 10m
+    labels:
+      - wud.watch=false
+
   # Homebridge - HomeKit bridge
   homebridge:
     image: homebridge/homebridge:latest
@@ -401,6 +423,19 @@ services:
     command: hbbr
     labels:
       - wud.watch=true
+
+# ==========================================
+# VOLUMES
+# ==========================================
+
+volumes:
+  # Share on the UniFi NAS that only this QNAP can reach
+  ha-backups-unifi:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=10.0.15.15,vers=3,nolock,soft,timeo=150,retrans=3"
+      device: ":${HA_BACKUP_NFS_PATH}"
 
 # ==========================================
 # NETWORKS
