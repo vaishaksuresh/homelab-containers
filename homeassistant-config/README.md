@@ -20,3 +20,31 @@ The cards refer to entity IDs, so the same devices must be set up with the same 
 ## Update the copy
 
 Copy the contents of the raw configuration editor into `home-dashboard.yaml`.
+
+# Home Assistant backups
+
+Home Assistant backs itself up daily and keeps the last 7 in `home-assistant/config/backups`
+on the QNAP. The backups hold passwords and tokens and are not encrypted, so keep them out of git.
+
+The `ha-backup-copy` container runs [copy-backups.sh](copy-backups.sh), which checks every hour
+and copies new backups to the `habackups` share on the UniFi NAS. It compares each copy with the
+original. It never deletes copies, so clear out old ones by hand (about 131 MB a day).
+
+## Set up the copy
+
+1. On the UniFi NAS, create a shared drive called `habackups`. Under **Settings > Services > NFS**,
+   allow `10.0.20.196` to read and write only that drive.
+2. Put its NFS path in `.env` as `HA_BACKUP_NFS_PATH`.
+3. Run `docker compose up -d --no-deps ha-backup-copy`.
+
+## Check it
+
+`docker ps` shows the container as `unhealthy` after 3 hours without a successful check: a copy
+failed, the UniFi NAS is unreachable, or Home Assistant has made no backup for 2 days. See why
+with `docker logs ha-backup-copy`. If the UniFi NAS was off when the QNAP started, the container
+may not have started; run step 3 again.
+
+## Restore
+
+On a new Home Assistant install, choose to restore from a backup on the welcome screen and upload
+the newest `.tar` file.
